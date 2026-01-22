@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Input Data Configuration
+const pageData = {
+	theme: "modern",
+	tone: "professional",
+	sections: [
+		{ type: "hero", title: "Welcome", text: "Hello" }
+	]
+};
+---
+
+<Layout title={pageData.theme}>
+	<main>
+		{pageData.sections.map((section) => (
+			<section class={`block block--${section.type}`}>
+				{section.type === 'hero' && (
+					<div class="hero-container">
+						<h1 class="hero-title">{section.title}</h1>
+						<p class="hero-text">{section.text}</p>
+					</div>
+				)}
+			</section>
+		))}
+	</main>
+</Layout>
+
+<style>
+	main {
+		width: 100%;
+		height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.hero-container {
+		text-align: center;
+		padding: 2rem;
+		max-width: 800px;
+	}
+
+	.hero-title {
+		font-size: 4rem;
+		font-weight: 800;
+		letter-spacing: -0.025em;
+		margin: 0 0 1rem 0;
+		background: linear-gradient(to right, #111827, #4b5563);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.hero-text {
+		font-size: 1.5rem;
+		color: var(--color-text-muted);
+		margin: 0;
+		font-weight: 300;
+	}
+
+	@media (max-width: 768px) {
+		.hero-title {
+			font-size: 2.5rem;
+		}
+		.hero-text {
+			font-size: 1.125rem;
+		}
+	}
+</style>
